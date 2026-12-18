@@ -1,7 +1,8 @@
-# LDSC — one-step compression-aware latent flow matching for ultra-low-rate semantic communication
+# one-step compression-aware latent flow matching for ultra-low-rate semantic communication
 
-Reference code for the manuscript submitted to *IEEE Transactions on Cognitive
-Communications and Networking* (under review). The system transmits a
+Reference code for the manuscript submitted to *CAFlow-JSCC: Ultra-Low-Rate Generative Semantic
+Communication via One-Step Compression-Aware
+Latent Flow Matching* (under review). The system transmits a
 `256 x 256` image as 128 real channel symbols (`rho = 1/3072`) through a frozen
 SD-VAE encoder and a SwinJSCC codec, and reconstructs it with
 
@@ -194,7 +195,7 @@ redistributed.
 @article{ldsc_tccn,
   title   = {...},
   author  = {...},
-  journal = {IEEE Transactions on Cognitive Communications and Networking},
+  journal = {},
   year    = {2026},
   note    = {under review}
 }
