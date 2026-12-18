@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="556" height="400" viewBox="0 0 556 400">
+  <style>
+    .t { font-family: "Times New Roman", Georgia, serif; fill: #111827; }
+    .mi { font-family: "Times New Roman", Georgia, serif; font-style: italic; fill: #111827; }
+    .mb { font-family: "Times New Roman", Georgia, serif; font-style: italic; font-weight: bold; fill: #111827; }
+    .rm { font-family: "Times New Roman", Georgia, serif; font-style: normal; fill: #111827; }
+  </style>
+  <defs>
+    <filter id="sh2" x="-4%" y="-5%" width="108%" height="114%">
+      <feDropShadow dx="1.2" dy="2.0" stdDeviation="2.0" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+    <marker id="a2" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 L 2.8 5 z" fill="#111827"/>
+    </marker>
+    
+  <g id="icon-fire">
+    <path d="M 0,-6 C 2.8,-3.2 4.2,-0.2 3.4,2.8 C 2.9,4.7 1.6,5.8 0,5.8 C -2.1,5.8 -3.6,4.2 -3.6,2.1 C -3.6,0.2 -2.3,-1.2 -1.6,-2.5 C -1.4,-1.2 -0.8,-0.7 -0.6,-0.7 C -1.1,-2.6 -0.7,-4.6 0,-6 Z" fill="#F97316" stroke="#C2410C" stroke-width="0.6"/>
+    <path d="M 0,-1.5 C 1.3,0.1 1.7,1.6 1.3,3.1 C 1.0,4.1 0.5,4.6 0,4.6 C -0.9,4.6 -1.5,3.8 -1.5,2.7 C -1.5,1.6 -0.8,0.6 0,-1.5 Z" fill="#FDE047"/>
+  </g>
+  <g id="icon-ice" stroke="#2563EB" stroke-width="1.05" stroke-linecap="round" fill="none">
+    <line x1="0" y1="-5.2" x2="0" y2="5.2"/>
+    <line x1="-4.5" y1="-2.6" x2="4.5" y2="2.6"/>
+    <line x1="-4.5" y1="2.6" x2="4.5" y2="-2.6"/>
+    <path d="M -1.5,-3.8 L 0,-2.5 L 1.5,-3.8 M -1.5,3.8 L 0,2.5 L 1.5,3.8"/>
+    <path d="M -3.9,-0.8 L -2.2,-1.3 L -2.6,-3.0 M 3.9,0.8 L 2.2,1.3 L 2.6,3.0"/>
+    <path d="M -3.9,0.8 L -2.2,1.3 L -2.6,3.0 M 3.9,-0.8 L 2.2,-1.3 L 2.6,-3.0"/>
+  </g>
+
+  </defs>
+
+  <rect x="0" y="0" width="556" height="400" fill="#FFFFFF"/>
+
+  <!-- -------- (a) Stage 1: One-Step CA-LFM -------- -->
+  <g transform="translate(8, 8)">
+    <rect x="0" y="0" width="540" height="108" rx="8" fill="#F6F7F9" filter="url(#sh2)"/>
+
+    <!-- x -->
+    <text x="14" y="54" text-anchor="middle" class="mb" font-size="14.5">x</text>
+    <line x1="21" y1="50" x2="36" y2="50" stroke="#111827" stroke-width="1.25" marker-end="url(#a2)"/>
+
+    <!-- E (frozen) -->
+    <rect x="38" y="29" width="42" height="42" rx="5" fill="#CBE2FF" stroke="#111827" stroke-width="1.15"/>
+    <use href="#icon-ice" x="47" y="39"/>
+    <text x="64" y="56" text-anchor="middle" class="mb" font-size="15">E</text>
+
+    <line x1="80" y1="50" x2="102" y2="50" stroke="#111827" stroke-width="1.25" marker-end="url(#a2)"/>
+    <text x="91" y="41" text-anchor="middle" class="mb" font-size="13">z<tspan class="rm" font-size="9" dy="2.5" font-weight="normal">0</tspan></text>
+
+    <!-- G (trainable) -->
+    <rect x="104" y="29" width="48" height="42" rx="5" fill="#EBE1F4" stroke="#111827" stroke-width="1.2"/>
+    <use href="#icon-fire" x="113" y="39"/>
+    <text x="132" y="56" text-anchor="middle" class="mb" font-size="15">G</text>
+
+    <line x1="152" y1="50" x2="170" y2="50" stroke="#111827" stroke-width="1.25" marker-end="url(#a2)"/>
+    <text x="161" y="41" text-anchor="middle" class="mb" font-size="13">s</text>
+
+    <!-- W (Channel) -->
+    <rect x="172" y="31" width="34" height="38" rx="5" fill="#EAECEF" stroke="#111827" stroke-width="1.15"/>
+    <text x="189" y="56" text-anchor="middle" class="mi" font-size="15" font-weight="bold">W</text>
+
+    <line x1="206" y1="50" x2="224" y2="50" stroke="#111827" stroke-width="1.25" marker-end="url(#a2)"/>
+    <text x="215" y="41" text-anchor="middle" class="mb" font-size="13">s&#770;</text>
+
+    <!-- G^-1 (trainable) -->
+    <rect x="226" y="29" width="54" height="42" rx="5" fill="#EBE1F4" stroke="#111827" stroke-width="1.2"/>
+    <use href="#icon-fire" x="235" y="39"/>
+    <text x="259" y="56" text-anchor="middle" class="mb" font-size="14.5">G<tspan class="rm" font-size="9.5" dy="-4.5" font-weight="normal">&#8722;1</tspan></text>
+
+    <!-- Codec MSE loss branch under z_hat -->
+    <line x1="299" y1="50" x2="299" y2="81" stroke="#111827" stroke-width="1.05" stroke-dasharray="2.5,2"/>
+    <text x="299" y="96" text-anchor="middle" class="t" font-size="12"><tspan class="mi">&#955;</tspan><tspan class="rm" font-size="8.5" dy="2">z</tspan><tspan dy="-2">&#8214;</tspan><tspan class="mb">z&#770;</tspan>&#8722;<tspan class="mb">z</tspan><tspan class="rm" font-size="8.5" dy="2">0</tspan><tspan dy="-2">&#8214;</tspan><tspan class="rm" font-size="8.5" dy="-4">2</tspan></text>
+
+    <!-- Stop-gradient barrier sg(.) -->
+    <line x1="280" y1="50" x2="344" y2="50" stroke="#111827" stroke-width="1.25" marker-end="url(#a2)"/>
+    <text x="294" y="41" text-anchor="middle" class="mb" font-size="13.5">z&#770;</text>
+    <line x1="322" y1="30" x2="322" y2="70" stroke="#B91C1C" stroke-width="2.1" stroke-dasharray="3,2"/>
+    <rect x="304" y="9" width="36" height="17" rx="3" fill="#FEE2E2" stroke="#B91C1C" stroke-width="0.95"/>
+    <text x="322" y="21" text-anchor="middle" class="rm" font-size="11" fill="#991B1B">sg(&#183;)</text>
+
+    <!-- DiT v_theta (trainable) -->
+    <rect x="346" y="29" width="72" height="42" rx="5" fill="#F7DFCE" stroke="#111827" stroke-width="1.2"/>
+    <use href="#icon-fire" x="355" y="39"/>
+    <text x="387" y="55" text-anchor="middle" class="t" font-size="13">DiT <tspan class="mb">v</tspan><tspan class="mi" font-size="9.5" dy="2.5">&#952;</tspan></text>
+
+    <!-- Flow loss box on right -->
+    <line x1="418" y1="50" x2="434" y2="50" stroke="#111827" stroke-width="1.25" marker-end="url(#a2)"/>
+    <rect x="436" y="28" width="96" height="44" rx="5" fill="#FFFFFF" stroke="#111827" stroke-width="1.05"/>
+    <text x="484" y="46" text-anchor="middle" class="t" font-size="12.2" font-weight="bold"><tspan class="mi">L</tspan><tspan class="rm" font-size="8.8" dy="2">flow</tspan><tspan dy="-2"> (MMSE)</tspan></text>
+    <text x="484" y="64" text-anchor="middle" class="t" font-size="11.5">&#8214;<tspan class="mb">v</tspan><tspan class="mi" font-size="8.5" dy="2">&#952;</tspan><tspan dy="-2">&#8722;</tspan><tspan class="mb">u</tspan><tspan class="mi" font-size="8.5" dy="2">t</tspan><tspan dy="-2">&#8214;</tspan><tspan class="rm" font-size="8.5" dy="-3.5">2</tspan></text>
+
+    <!-- Row sub-caption -->
+    <text x="14" y="98" text-anchor="start" class="t" font-size="12.6" font-weight="bold">(a) Stage 1: One-Step CA-LFM</text>
+  </g>
+
+  <!-- -------- (b) Stage 2: CRA - Decoder Adaptation -------- -->
+  <g transform="translate(8, 124)">
+    <rect x="0" y="0" width="540" height="110" rx="8" fill="#F6F7F9" filter="url(#sh2)"/>
+
+    <text x="14" y="59" text-anchor="middle" class="mb" font-size="14.5">x</text>
+    <line x1="21" y1="55" x2="36" y2="55" stroke="#111827" stroke-width="1.25" marker-end="url(#a2)"/>
+
+    <!-- E (frozen) -->
+    <rect x="38" y="34" width="42" height="42" rx="5" fill="#CBE2FF" stroke="#111827" stroke-width="1.15"/>
+    <use href="#icon-ice" x="47" y="44"/>
+    <text x="64" y="61" text-anchor="middle" class="mb" font-size="15">E</text>
+
+    <line x1="80" y1="55" x2="120" y2="55" stroke="#111827" stroke-width="1.25" marker-end="url(#a2)"/>
+    <text x="100" y="46" text-anchor="middle" class="mb" font-size="13">z<tspan class="rm" font-size="9" dy="2.5" font-weight="normal">0</tspan></text>
+
+    <!-- Surrogate noise addition (+) -->
+    <circle cx="132" cy="55" r="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.2"/>
+    <line x1="126.5" y1="55" x2="137.5" y2="55" stroke="#111827" stroke-width="1.2"/>
+    <line x1="132" y1="49.5" x2="132" y2="60.5" stroke="#111827" stroke-width="1.2"/>
+
+    <!-- Noise distribution pill above (+) with crisp clearance from VAE D_delta -->
+    <rect x="152" y="6" width="186" height="23" rx="4" fill="#FCE39D" stroke="#111827" stroke-width="1"/>
+    <text x="245" y="21.5" text-anchor="middle" class="t" font-size="11.6"><tspan class="mb">&#949;</tspan> ~ <tspan class="mi">N</tspan>(0, <tspan class="mi">&#963;</tspan><tspan class="rm" font-size="8" dy="-3.2">2</tspan><tspan class="mi" dy="3.2">I</tspan>), <tspan class="mi">&#963;</tspan><tspan class="rm" font-size="8" dy="-3.2">2</tspan><tspan dy="3.2"> ~ </tspan><tspan class="mi">U</tspan>[0.05, 0.45]</text>
+    <path d="M 152 17.5 L 132 17.5 L 132 43.5" fill="none" stroke="#111827" stroke-width="1.15" marker-end="url(#a2)"/>
+
+    <!-- z0 + eps -> D_delta -->
+    <line x1="142" y1="55" x2="302" y2="55" stroke="#111827" stroke-width="1.25" marker-end="url(#a2)"/>
+    <rect x="195" y="45" width="54" height="19" rx="3" fill="#F6F7F9"/>
+    <text x="222" y="59" text-anchor="middle" class="t" font-size="13"><tspan class="mb">z</tspan><tspan class="rm" font-size="9" dy="2.5">0</tspan><tspan dy="-2.5"> + </tspan><tspan class="mb">&#949;</tspan></text>
+
+    <!-- D_delta (trainable) -->
+    <rect x="304" y="34" width="78" height="42" rx="5" fill="#F4D5D9" stroke="#111827" stroke-width="1.2"/>
+    <use href="#icon-fire" x="313" y="44"/>
+    <text x="348" y="59" text-anchor="middle" class="t" font-size="13">VAE <tspan class="mb">D</tspan><tspan class="mi" font-size="9.5" dy="2.5">&#948;</tspan></text>
+
+    <line x1="382" y1="55" x2="406" y2="55" stroke="#111827" stroke-width="1.25" marker-end="url(#a2)"/>
+    <text x="394" y="46" text-anchor="middle" class="mb" font-size="14">x&#770;</text>
+
+    <!-- Loss box -->
+    <rect x="408" y="33" width="124" height="44" rx="5" fill="#FFFFFF" stroke="#111827" stroke-width="1.05"/>
+    <text x="470" y="51" text-anchor="middle" class="t" font-size="12.2" font-weight="bold"><tspan class="mi">L</tspan><tspan class="rm" font-size="8.8" dy="2">dec</tspan><tspan dy="-2"> (Surrogate)</tspan></text>
+    <text x="470" y="69" text-anchor="middle" class="t" font-size="11.2">&#8214;<tspan class="mb">x&#770;</tspan>&#8722;<tspan class="mb">x</tspan>&#8214;<tspan class="rm" font-size="8" dy="-3.5">2</tspan><tspan dy="3.5"> + </tspan><tspan class="mi">&#955;</tspan><tspan class="rm" font-size="8" dy="2">p</tspan><tspan dy="-2"> LPIPS</tspan></text>
+
+    <text x="14" y="100" text-anchor="start" class="t" font-size="12.6" font-weight="bold">(b) Stage 2: CRA &#8211; Decoder Adaptation</text>
+  </g>
+
+  <!-- -------- (c) Stage 3: CRA - Joint Semantic Alignment -------- -->
+  <g transform="translate(8, 242)">
+    <rect x="0" y="0" width="540" height="118" rx="8" fill="#F6F7F9" filter="url(#sh2)"/>
+
+    <text x="12" y="58" text-anchor="middle" class="mb" font-size="14.5">x</text>
+    <line x1="18" y1="54" x2="29" y2="54" stroke="#111827" stroke-width="1.2" marker-end="url(#a2)"/>
+
+    <!-- Frozen front end compact blocks -->
+    <rect x="31" y="35" width="34" height="38" rx="5" fill="#CBE2FF" stroke="#111827" stroke-width="1.15"/>
+    <g transform="translate(39,44) scale(0.84)"><use href="#icon-ice"/></g>
+    <text x="52" y="60" text-anchor="middle" class="mb" font-size="13.8">E</text>
+    <line x1="65" y1="54" x2="73" y2="54" stroke="#111827" stroke-width="1.2" marker-end="url(#a2)"/>
+
+    <rect x="75" y="35" width="37" height="38" rx="5" fill="#EBE1F4" stroke="#111827" stroke-width="1.15"/>
+    <g transform="translate(83,44) scale(0.84)"><use href="#icon-ice"/></g>
+    <text x="98" y="60" text-anchor="middle" class="mb" font-size="13.8">G</text>
+    <line x1="112" y1="54" x2="120" y2="54" stroke="#111827" stroke-width="1.2" marker-end="url(#a2)"/>
+
+    <rect x="122" y="35" width="27" height="38" rx="5" fill="#EAECEF" stroke="#111827" stroke-width="1.15"/>
+    <text x="135.5" y="60" text-anchor="middle" class="mi" font-size="14.2" font-weight="bold">W</text>
+    <line x1="149" y1="54" x2="157" y2="54" stroke="#111827" stroke-width="1.2" marker-end="url(#a2)"/>
+
+    <rect x="159" y="35" width="44" height="38" rx="5" fill="#EBE1F4" stroke="#111827" stroke-width="1.15"/>
+    <g transform="translate(167,44) scale(0.84)"><use href="#icon-ice"/></g>
+    <text x="186" y="60" text-anchor="middle" class="mb" font-size="13.5">G<tspan class="rm" font-size="8.8" dy="-4" font-weight="normal">&#8722;1</tspan></text>
+
+    <!-- Jointly aligned CRA dashed box -->
+    <rect x="222" y="11" width="164" height="76" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.1" stroke-dasharray="4,2.5"/>
+
+    <line x1="203" y1="54" x2="240" y2="54" stroke="#111827" stroke-width="1.25" marker-end="url(#a2)"/>
+    <text x="213" y="45" text-anchor="middle" class="mb" font-size="13">z&#770;</text>
+
+    <!-- Residual skip inside CRA box -->
+    <circle cx="231" cy="54" r="2.2" fill="#111827"/>
+    <path d="M 231 54 L 231 21 L 308 21 L 308 44" fill="none" stroke="#111827" stroke-width="1.15" marker-end="url(#a2)"/>
+
+    <!-- v_theta (trainable) -->
+    <rect x="242" y="35" width="48" height="38" rx="5" fill="#F7DFCE" stroke="#111827" stroke-width="1.2"/>
+    <use href="#icon-fire" x="250" y="44"/>
+    <text x="270" y="59" text-anchor="middle" class="mb" font-size="14.5">v<tspan class="mi" font-size="9.5" dy="2.5">&#952;</tspan></text>
+
+    <line x1="290" y1="54" x2="298" y2="54" stroke="#111827" stroke-width="1.2" marker-end="url(#a2)"/>
+    <circle cx="308" cy="54" r="8.5" fill="#FFFFFF" stroke="#111827" stroke-width="1.15"/>
+    <line x1="303.5" y1="54" x2="312.5" y2="54" stroke="#111827" stroke-width="1.15"/>
+    <line x1="308" y1="49.5" x2="308" y2="58.5" stroke="#111827" stroke-width="1.15"/>
+
+    <line x1="316.5" y1="54" x2="331" y2="54" stroke="#111827" stroke-width="1.2" marker-end="url(#a2)"/>
+    <text x="323" y="78" text-anchor="middle" class="mb" font-size="11.2">z<tspan class="rm" font-size="8" dy="1.8" font-weight="normal">rec</tspan></text>
+
+    <!-- D_delta (trainable) -->
+    <rect x="333" y="35" width="47" height="38" rx="5" fill="#F4D5D9" stroke="#111827" stroke-width="1.2"/>
+    <use href="#icon-fire" x="341" y="44"/>
+    <text x="361" y="59" text-anchor="middle" class="mb" font-size="14.5">D<tspan class="mi" font-size="9.5" dy="2.5">&#948;</tspan></text>
+
+    <line x1="380" y1="54" x2="406" y2="54" stroke="#111827" stroke-width="1.25" marker-end="url(#a2)"/>
+    <text x="396" y="45" text-anchor="middle" class="mb" font-size="14">x&#770;</text>
+
+    <!-- Joint Loss box -->
+    <rect x="408" y="25" width="124" height="58" rx="5" fill="#FFFFFF" stroke="#111827" stroke-width="1.05"/>
+    <text x="470" y="42" text-anchor="middle" class="t" font-size="12.2" font-weight="bold"><tspan class="mi">L</tspan><tspan class="rm" font-size="8.8" dy="2">joint</tspan><tspan dy="-2"> (CRA)</tspan></text>
+    <text x="470" y="59" text-anchor="middle" class="t" font-size="11">&#8214;<tspan class="mb">x&#770;</tspan>&#8722;<tspan class="mb">x</tspan>&#8214;<tspan class="rm" font-size="7.8" dy="-3.2">2</tspan><tspan dy="3.2"> + </tspan><tspan class="mi">&#955;</tspan><tspan class="rm" font-size="7.8" dy="1.8">p</tspan><tspan dy="-1.8"> </tspan><tspan class="mi">L</tspan><tspan class="rm" font-size="7.8" dy="1.8">perc</tspan></text>
+    <text x="470" y="75" text-anchor="middle" class="t" font-size="11">+ <tspan class="mi">&#955;</tspan><tspan class="rm" font-size="7.8" dy="1.8">z</tspan><tspan dy="-1.8">&#8214;</tspan><tspan class="mb">z</tspan><tspan class="rm" font-size="7.8" dy="1.8">rec</tspan><tspan dy="-1.8">&#8722;</tspan><tspan class="mb">z</tspan><tspan class="rm" font-size="7.8" dy="1.8">0</tspan><tspan dy="-1.8">&#8214;</tspan><tspan class="rm" font-size="7.8" dy="-3.2">2</tspan></text>
+
+    <text x="14" y="106" text-anchor="start" class="t" font-size="12.6" font-weight="bold">(c) Stage 3: CRA &#8211; Joint Semantic Alignment</text>
+  </g>
+
+  <!-- ================= BOTTOM LEGEND BAR ================= -->
+  <g transform="translate(8, 368)">
+    <rect x="0" y="0" width="540" height="24" rx="4" fill="#F2F3F5"/>
+    <text x="20" y="16" class="t" font-size="11.5"><tspan class="mi" font-weight="bold">W</tspan> : Wireless Channel</text>
+    <use href="#icon-ice" x="150" y="12"/>
+    <text x="160" y="16" class="t" font-size="11.5">: Frozen</text>
+    <use href="#icon-fire" x="226" y="12"/>
+    <text x="236" y="16" class="t" font-size="11.5">: Trainable</text>
+    <line x1="316" y1="5" x2="316" y2="19" stroke="#B91C1C" stroke-width="2.1" stroke-dasharray="3,2"/>
+    <text x="324" y="16" class="t" font-size="11.5">: Stop-Gradient sg(&#183;)</text>
+    <circle cx="478" cy="12" r="5.8" fill="#FFFFFF" stroke="#111827" stroke-width="1.05"/>
+    <line x1="474.8" y1="12" x2="481.2" y2="12" stroke="#111827" stroke-width="1.05"/>
+    <line x1="478" y1="8.8" x2="478" y2="15.2" stroke="#111827" stroke-width="1.05"/>
+    <text x="489" y="16" class="t" font-size="11.5">: Add</text>
+  </g>
+</svg>

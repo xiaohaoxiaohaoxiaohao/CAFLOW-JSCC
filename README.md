@@ -14,6 +14,34 @@ SD-VAE encoder and a SwinJSCC codec, and reconstructs it with
 The released model is the delivered `1/3072` operating point; the scripts also
 reproduce the CelebA-HQ comparison, the AFHQ rate sweep, and every ablation.
 
+## Overview
+
+![CAFlow-JSCC System Architecture](figures/arch/fig1_system_arch.png)
+*Fig. 1. Overview of the CAFlow-JSCC framework: (a) end-to-end ultra-low-rate semantic link at $\rho = 1/3072$ (128 real channel symbols); (b) 14-block AdaLN-Zero DiT refiner.*
+
+### Three-stage training protocol & latent transport geometry
+
+![Three-Stage Training Protocol](figures/arch/fig2_training_stages.png)
+*Fig. 2. Three-stage training protocol: (a) Stage 1 one-step CA-LFM with stop-gradient decoupling, (b) Stage 2 surrogate decoder adaptation, and (c) Stage 3 joint CRA semantic alignment.*
+
+![Latent-Space Transport Geometry](figures/arch/fig3_flow_geometry.png)
+*Fig. 3. Conceptual latent-space transport geometry comparing channel-only anchoring, Stage 1 CA-LFM one-step MMSE, and Stage 3 joint CRA manifold alignment at $\rho = 1/3072$, SNR = 10 dB.*
+
+## Key Results
+
+### CelebA-HQ ($\rho = 1/3072$, AWGN)
+
+![CelebA-HQ Metrics vs SNR](figures/celeba/celeba_snr6.png)
+*Per-image metrics versus SNR under AWGN at $\rho = 1/3072$ on 200 held-out CelebA-HQ images.*
+
+![CelebA-HQ Qualitative Comparison](figures/celeba/qual_paper_cddm.png)
+*Qualitative comparison on CelebA-HQ at SNR = 10 dB under AWGN (annotated with per-image PSNR / LPIPS).*
+
+### AFHQ ($\rho = 1/3072$, AWGN)
+
+![AFHQ Qualitative Comparison](figures/qual_afhq.png)
+*Qualitative comparison on AFHQ at SNR = 10 dB under AWGN (annotated with per-image PSNR and magnified eye insets).*
+
 ## Repository layout
 
 ```
@@ -28,6 +56,7 @@ scripts/        experiment entry points (see "Reproducing the paper")
 configs/        YAML configurations actually used
 splits/         exact train/test file lists and split rules (no images)
 results/        per-image CSVs behind the paper's tables and figures
+figures/        architecture diagrams (arch/) and CelebA-HQ / AFHQ result figures
 weights/        where the released checkpoints go (not in git)
 patches/        adaptations applied to the official baseline repositories
 docs/           baseline commands, evaluation protocol
