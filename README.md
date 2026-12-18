@@ -1,4 +1,6 @@
-# one-step compression-aware latent flow matching for ultra-low-rate semantic communication
+# CAFlow-JSCC: Ultra-Low-Rate Generative Semantic
+Communication via One-Step Compression-Aware
+Latent Flow Matching
 
 Reference code for the manuscript submitted to *CAFlow-JSCC: Ultra-Low-Rate Generative Semantic
 Communication via One-Step Compression-Aware
