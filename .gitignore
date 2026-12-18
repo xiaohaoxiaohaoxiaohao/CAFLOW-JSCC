@@ -1,0 +1,29 @@
+# weights and checkpoints (released separately)
+checkpoints*/
+*.pt
+*.pth
+*.ckpt
+*.model
+*.safetensors
+
+# third-party clones and model zoo
+baselines/
+models_zoo/
+
+# data
+data/
+hf_cache/
+
+# run artefacts
+logs/
+results/figures/
+results/visual_recon/
+results/*.log
+wandb/
+lightning_logs/
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/

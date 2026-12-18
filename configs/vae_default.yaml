@@ -1,0 +1,92 @@
+# LDSC v3 - VAE Latent Space Flow Matching Training Config
+# ===================================================================
+# Uses SD VAE latent space instead of CLIP-based semantic tokens.
+# The latent is [4, 32, 32] (8x downsample from 256x256 images).
+#
+# Key differences from v2 (joint_train.yaml):
+#   1. image_size: 32 (latent spatial, not 256 pixels)
+#   2. image_channels: 4 (VAE latent channels)
+#   3. dit.patch_size: 2 (for 32x32 -> 16x16=256 tokens)
+#   4. No encoder/CLIP section
+#   5. No joint section (no semantic loss)
+#   6. JSCC uses projection 4096->512 for compatibility
+#   7. checkpoint_dir: "checkpoints_vae"
+
+device: "cuda"
+
+# VAE settings
+vae:
+  enabled: true
+  model_id: "stabilityai/sd-vae-ft-mse"
+  latent_channels: 4
+  latent_spatial: 32       # 256 / 8 = 32
+  downsample_factor: 8
+  z_projection: true       # project 4096-dim latent -> 512 for JSCC
+
+# Image settings (pixel space - used by dataloader)
+image_size: 256
+image_channels: 3
+
+# JSCC settings
+channel_uses: 128
+jscc_type: "swin"          # cnn / transformer / swin
+jscc_hidden_dim: 256
+jscc_num_layers: 3
+jscc_num_heads: 4
+
+# Note: SwinJSCC receives the 2D latent [B,4,32,32] directly (spatial
+# structure preserved for window attention); channel symbols = 128
+token_dim: 512
+
+# Channel settings
+channel:
+  snr_min: -5.0
+  snr_max: 25.0
+
+# Flow Matching (latent space) — DSC v2.0 physical-anchored
+# Channel-Flow Isomorphism: t = t_match = √γ/(1+√γ), γ = 10^(SNR_dB/10)
+#   z_t = z_hat (anchor channel output directly, NO extra Gaussian noise)
+#   v_true = (z_0 - z_t)/(1-t)   (noise→data direction)
+#   Inference single-step: ẑ₀ = z_hat + (1-t)·v_θ
+# Training t is DETERMINISTIC from per-sample SNR (no window sampling),
+# guaranteeing training-inference consistency.
+flow:
+  enabled: true
+  num_timesteps: 1000
+  t_sampling: "anchored"          # v2.0: t = √γ/(1+√γ) from SNR
+  ode_method: "heun"
+  ode_steps: 1            # inference took ONE Euler step historically;
+                           # 20 was declared but never wired until 2026-10-14.
+                           # Raise this (or pass --ode_steps) for multi-step:
+                           # it trades PSNR for LPIPS (see eval_vae.reconstruct_latent)
+
+# DiT backbone (latent space - larger for 4-channel input)
+dit:
+  patch_size: 2             # 32/2 = 16 -> 256 tokens (vs 1024 in pixel space)
+  depth: 14
+  hidden_size: 512
+  num_heads: 8
+  mlp_ratio: 4.0
+
+# Feedback settings (latent-space MSE as quality metric)
+
+# Training settings
+training:
+  total_steps: 100000
+  batch_size: 8
+  lr: 1.0e-4
+  weight_decay: 0.0
+  ema_rate: 0.9999
+  # DSC v2.1: JSCC loss weight 0.1 -> 0.5 (compensate scale imbalance vs flow_loss)
+  jscc_loss_weight: 0.5
+  # DSC v2.1 two-stage training:
+  #   Stage 1 (steps < stage1_steps): freeze DiT, train SwinJSCC alone (lr=stage1_lr)
+  #   Stage 2 (steps >= stage1_steps): joint training (lr=lr, both losses)
+  stage1_steps: 20000
+  stage1_lr: 1.0e-3
+  log_interval: 100
+  save_interval: 2000
+  sample_interval: 2000
+
+# Paths
+checkpoint_dir: "checkpoints_vae"

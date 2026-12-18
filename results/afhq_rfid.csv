@@ -1,0 +1,9 @@
+﻿system,snr_db,rfid,n_images
+deepjscc_mse,10.0,226.4,100
+deepjscc_perc,10.0,217.03,100
+diffjscc,10.0,187.5,100
+ldsc_base,10.0,204.76,100
+ldsc_decft,10.0,234.72,100
+ldsc_joint,10.0,73.65,100
+swin_nosa,10.0,254.83,100
+swin_sa,10.0,258.52,100

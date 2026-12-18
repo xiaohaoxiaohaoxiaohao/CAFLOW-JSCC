@@ -1,0 +1,82 @@
+# LDSC v2 — Joint Semantic-Pixel Flow Matching Training Config
+# ===================================================================
+# Extends default.yaml with joint model-specific settings.
+# The joint model treats CLIP tokens as part of the state, not conditioning.
+
+device: "cuda"
+
+# Image settings
+image_size: 256
+image_channels: 3
+
+# Semantic encoder (required: CLIP, for joint model)
+encoder:
+  type: "clip"
+  freeze: true
+
+token_dim: 512  # CLIP ViT-B/32
+
+# JSCC settings
+channel_uses: 128
+jscc_type: "cnn"           # cnn / transformer / swin
+jscc_hidden_dim: 256
+jscc_num_layers: 3
+jscc_num_heads: 4
+
+# Channel settings (wider SNR range for joint model)
+channel:
+  snr_min: -5.0
+  snr_max: 25.0
+
+# Flow Matching (joint version)
+flow:
+  enabled: true
+  num_timesteps: 1000
+  t_sampling: "logit_normal"
+  ode_method: "heun"
+  ode_steps: 20
+
+# DiT backbone (joint model — larger hidden_size for joint space)
+dit:
+  patch_size: 8
+  depth: 14
+  hidden_size: 512           # Larger than default (256) for joint state
+  num_heads: 8
+  mlp_ratio: 4.0
+
+# Joint model settings (NEW in v2)
+joint:
+  sem_loss_weight: 0.1       # λ in L = L_x + λ·L_s
+  # When enabled, the CLIP token is treated as part of the state
+  # rather than conditioning. The model outputs both v_x and v_s.
+
+# UNet settings (legacy, kept for backward compat)
+unet:
+  model_channels: 64
+  num_res_blocks: 2
+  attention_resolutions: [32, 16, 8]
+  channel_mult: [1, 2, 4, 6]
+  dropout: 0.0
+  use_scale_shift_norm: true
+  num_heads: 1
+  num_head_channels: -1
+  resblock_updown: true
+  use_checkpoint: true
+  snr_cond: true
+
+# Feedback settings
+
+# Training settings
+training:
+  total_steps: 100000
+  batch_size: 8
+  lr: 1.0e-4
+  weight_decay: 0.0
+  ema_rate: 0.9999
+  feedback_loss_weight: 0.1
+  log_interval: 100
+  save_interval: 2000
+  sample_interval: 2000
+
+# Paths
+checkpoint_dir: "checkpoints_joint"

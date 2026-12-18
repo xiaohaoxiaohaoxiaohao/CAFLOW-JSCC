@@ -1,0 +1,54 @@
+# DeepJSCC @ CBR 0.00195 (128 real channel uses / 65536 px) on the leak-free split.
+#
+# This is the ONLY baseline in the project whose architecture reaches LDSC's
+# exact bandwidth: n_downsample=5 + C_channel=2 -> latent 2x8x8 = 128 real
+# values, i.e. CBR 0.001953125, identical to LDSC's 128-symbol operating point.
+# (SwinJSCC's floor is 256 real values -> 2x; CDDM's is the same; NTSCC's is
+# 4096 -> 32x. Verified by measurement, see results/fid/README.md.)
+#
+# Differs from the original configs/train_jscc_celeba256_bw05.yaml in exactly
+# three ways, all required for the leak-free retrain:
+#   1. data: the new split lists (a trained-on list disjoint from test)
+#   2. lightning.trainer.devices: [0]  -- the original said [1] and this box
+#      has a single RTX 4090, which is what made the earlier run crash with
+#      "Unexpected error from cudaGetDeviceCount()"
+#   3. default_root_dir: a fresh dir, so the old contaminated run is untouched
+#
+# Architecture, rate, loss, SNR range and step budget are unchanged from the
+# original: the point is to hold everything fixed but the data.
+
+data:
+  target: dataset.data_module.BIRDataModule
+  params:
+    train_config: configs/dataset/JSCC_CelebA256_split_train.yaml
+    val_config: configs/dataset/JSCC_CelebA256_split_val.yaml
+
+model:
+  config: configs/model/deepjscc_cnn_celeba256_k256.yaml
+  # No resume: train from scratch for the clean comparison.
+  # (The nds4 twin warm-starts from checkpoint_256/deepjscc_512_init.pt; that
+  #  init is a 512-value model and does not fit an nds5/128-value encoder.)
+
+lightning:
+  seed: 231
+  trainer:
+    accelerator: cuda
+    precision: 32
+    devices: [0]
+    default_root_dir: checkpoint_celeba_k256
+    max_steps: 30001
+    val_check_interval: 1000
+    log_every_n_steps: 100
+    accumulate_grad_batches: 1
+
+  callbacks:
+    - target: model.callbacks.ImageLogger
+      params:
+        log_every_n_steps: 1000
+        max_images_each_step: 4
+        log_images_kwargs: ~
+    - target: model.callbacks.ModelCheckpoint
+      params:
+        every_n_train_steps: 1000
+        save_top_k: -1
+        filename: "{step}"

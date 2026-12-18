@@ -1,0 +1,42 @@
+# DeepJSCC @ 256 real channel uses / 65536 px on AFHQ-v2.
+#
+# Cross-domain twin of configs/train_jscc_celeba256_bw05_split.yaml: same
+# architecture, rate, loss, SNR range and step budget, only the corpus
+# changes. The receiver (TD-LFM + CRA) was likewise retrained on AFHQ
+# (checkpoints_afhq_anchor / checkpoints_vae_joint_ft_afhq), so neither side
+# of the comparison sees CelebA-HQ during training.
+
+data:
+  target: dataset.data_module.BIRDataModule
+  params:
+    train_config: configs/dataset/JSCC_AFHQ256_train.yaml
+    val_config: configs/dataset/JSCC_AFHQ256_val.yaml
+
+model:
+  config: configs/model/deepjscc_cnn_afhq256_k256.yaml
+
+lightning:
+  seed: 231
+  trainer:
+    accelerator: cuda
+    precision: 32
+    devices: [0]
+    default_root_dir: logs/afhq256_k256
+    max_steps: 30001
+    # AFHQ has 14,630 training images, i.e. 914 batches per epoch, so the
+    # CelebA value of 1000 would never fire; 500 validates twice per epoch.
+    val_check_interval: 500
+    log_every_n_steps: 100
+    accumulate_grad_batches: 1
+
+  callbacks:
+    - target: model.callbacks.ImageLogger
+      params:
+        log_every_n_steps: 1000
+        max_images_each_step: 4
+        log_images_kwargs: ~
+    - target: model.callbacks.ModelCheckpoint
+      params:
+        every_n_train_steps: 1000
+        save_top_k: -1
+        filename: "{step}"

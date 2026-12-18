@@ -1,0 +1,49 @@
+device: cuda
+vae:
+  enabled: true
+  model_id: stabilityai/sd-vae-ft-mse
+  latent_channels: 4
+  latent_spatial: 32
+  downsample_factor: 8
+  z_projection: true
+image_size: 256
+image_channels: 3
+channel_uses: 256
+jscc_type: swin
+jscc_hidden_dim: 256
+jscc_num_layers: 3
+jscc_num_heads: 4
+token_dim: 512
+channel:
+  snr_min: -5.0
+  snr_max: 25.0
+anchor:
+  mode: effective
+  sigma_c2: 0.3482
+  signal_power: 0.12
+flow:
+  enabled: true
+  num_timesteps: 1000
+  t_sampling: anchored
+  ode_method: heun
+  ode_steps: 1
+dit:
+  patch_size: 2
+  depth: 14
+  hidden_size: 512
+  num_heads: 8
+  mlp_ratio: 4.0
+training:
+  total_steps: 50000
+  batch_size: 8
+  lr: 0.0001
+  weight_decay: 0.0
+  ema_rate: 0.9999
+  jscc_loss_weight: 0.3
+  stage1_steps: 0
+  stage1_lr: 0.001
+  log_interval: 100
+  save_interval: 25000
+  sample_interval: 20000
+  detach_zhat: true
+checkpoint_dir: checkpoints_j03_k256

@@ -1,0 +1,92 @@
+# LDSC Experiment Configuration — SwinJSCC Training
+# ===================================================================
+device: "cuda"
+image_size: 256
+image_channels: 3
+
+# Semantic encoder settings
+encoder:
+  type: "clip"              # clip / siglip / dinov2 / dual
+  freeze: true
+  siglip:
+    pretrained: "google/siglip-base-patch16-256"
+  dinov2:
+    pretrained: "facebook/dinov2-base"
+  dual:
+    siglip_dim: 768
+    dinov2_dim: 768
+
+token_dim: 512
+
+# JSCC settings
+channel_uses: 128
+jscc_type: "swin"            # cnn / transformer / swin
+jscc_embed_dim: 96           # SwinJSCC base embedding dimension
+jscc_depths: [2, 2]          # Swin blocks per stage
+jscc_num_heads: [4, 6]       # Attention heads per stage
+jscc_window_size: [8, 4]     # Window size per stage
+
+# Channel settings
+channel:
+  snr_min: -5.0
+  snr_max: 25.0
+
+# Flow Matching settings
+flow:
+  enabled: true
+  num_timesteps: 1000
+  t_sampling: "logit_normal"
+  ode_method: "heun"
+  ode_steps: 20
+
+# DDPM settings (only used when flow.enabled = false)
+diffusion:
+  num_timesteps: 1000
+  beta_schedule: "linear"
+
+# DiT backbone settings
+dit:
+  patch_size: 8
+  depth: 14
+  hidden_size: 512
+  num_heads: 8
+  mlp_ratio: 4.0
+
+# UNet settings (legacy, kept for backward compat)
+unet:
+  model_channels: 64
+  num_res_blocks: 2
+  attention_resolutions: [32, 16, 8]
+  channel_mult: [1, 2, 4, 6]
+  dropout: 0.0
+  use_scale_shift_norm: true
+  num_heads: 1
+  num_head_channels: 64
+  resblock_updown: true
+  use_checkpoint: true
+  snr_cond: true
+
+# Adaptive bandwidth (optional)
+adaptive_bandwidth:
+  enabled: false
+  min_symbols: 64
+  mid_symbols: 96
+  max_symbols: 128
+  mode: "piecewise"
+
+# Feedback settings
+
+# Training settings
+training:
+  total_steps: 50000
+  batch_size: 8
+  lr: 1.0e-4
+  weight_decay: 0.0
+  ema_rate: 0.9999
+  feedback_loss_weight: 0.1
+  log_interval: 100
+  save_interval: 2000
+  sample_interval: 2000
+
+# Paths
+checkpoint_dir: "checkpoints_swin_jscc"

@@ -1,0 +1,9 @@
+﻿system,snr_db,dreamsim,n_images
+deepjscc_mse,10.0,0.6031,100
+deepjscc_perc,10.0,0.3422,100
+diffjscc,10.0,0.5119,100
+ldsc_base,10.0,0.5767,100
+ldsc_decft,10.0,0.5535,100
+ldsc_joint,10.0,0.1958,100
+swin_nosa,10.0,0.6379,100
+swin_sa,10.0,0.6385,100

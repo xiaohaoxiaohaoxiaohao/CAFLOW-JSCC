@@ -1,0 +1,19 @@
+# versions used for the paper (CUDA 12.1 wheel)
+torch==2.6.0
+torchvision==0.21.0
+numpy==1.26.4
+Pillow==10.4.0
+scipy==1.13.1
+PyYAML==6.0.1
+timm==1.0.28
+einops==0.8.2
+diffusers==0.39.0
+transformers==5.13.1
+torchmetrics==1.9.0
+lpips==0.1.4
+DISTS-pytorch==0.1
+dreamsim==0.2.1
+open_clip_torch==3.3.0
+opencv-python==4.11.0.86
+# only needed to train the DeepJSCC / DiffJSCC baselines
+pytorch-lightning==1.9.5

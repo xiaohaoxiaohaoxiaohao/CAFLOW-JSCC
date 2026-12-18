@@ -1,0 +1,19 @@
+dataset:
+  target: dataset.dataset.DiffJSCCDataset
+  params:
+    # AFHQ-v2 at 256x256, 14,630 training images, split folder built by
+    # LDSC/scripts/fetch_afhq.py. Lists generated from the split directory so
+    # no test image can appear here.
+    file_list: datalist/AFHQ/afhq256_train.list
+    out_size: 256
+    crop_type: center
+    use_hflip: True
+
+data_loader:
+  batch_size: 16
+  shuffle: true
+  num_workers: 4
+  drop_last: true
+
+batch_transform:
+  target: dataset.batch_transform.IdentityBatchTransform

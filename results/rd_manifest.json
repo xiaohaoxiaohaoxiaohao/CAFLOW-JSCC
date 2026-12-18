@@ -1,0 +1,15 @@
+{
+  "ours_k128": "checkpoints_j03_anchor_det/model_vae_050000.pt",
+  "deepjscc_k128": "baselines/DiffJSCC-main/logs/jscc256_bw05_split/version_0/checkpoints/step=30000.ckpt",
+  "ours_k256": "checkpoints_j03_k256/model_vae_050000.pt",
+  "deepjscc_k256": "baselines/DiffJSCC-main/logs/k256/version_2/checkpoints/step=30000.ckpt",
+  "ours_k512": "checkpoints_j03_k512/model_vae_050000.pt",
+  "deepjscc_k512": "baselines/DiffJSCC-main/logs/k512/version_0/checkpoints/step=30000.ckpt",
+  "ours_k1024": "checkpoints_j03_k1024/model_vae_050000.pt",
+  "deepjscc_k1024": "baselines/DiffJSCC-main/logs/k1024/version_0/checkpoints/step=30000.ckpt",
+  "swin_k128": "baselines/SwinJSCC-main/history/2026-11-30_22-46-34/models/2026-11-30_22-46-34_EP80.model",
+  "swin_k256": "baselines/SwinJSCC-main/history/2026-12-01_21-41-02/models/2026-12-01_21-41-02_EP80.model",
+  "swin_k512": "baselines/SwinJSCC-main/history/2026-12-02_06-47-50/models/2026-12-02_06-47-50_EP80.model",
+  "swin_k1024": "baselines/SwinJSCC-main/history/2026-12-02_15-53-01/models/2026-12-02_15-53-01_EP60.model",
+  "swin_nosa_k128": "baselines/SwinJSCC-main/history/2026-12-01_07-55-50/models/2026-12-01_07-55-50_EP80.model"
+}

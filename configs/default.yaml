@@ -1,0 +1,99 @@
+# LDSC Experiment Configuration — v2: Flow Matching + Multi-Encoder
+# ===================================================================
+
+device: "cuda"
+
+# Image settings
+image_size: 256
+image_channels: 3
+
+# Semantic encoder settings
+encoder:
+  type: "clip"              # clip / siglip / dinov2 / dual
+  freeze: true
+  # SigLIP
+  siglip:
+    pretrained: "google/siglip-base-patch16-256"  # or siglip-large-patch16-256
+  # DINOv2
+  dinov2:
+    pretrained: "facebook/dinov2-base"             # or dinov2-large
+  # Dual encoder
+  dual:
+    siglip_dim: 768
+    dinov2_dim: 768
+
+# Dynamic token_dim set by encoder at runtime
+token_dim: 512
+
+# JSCC settings
+channel_uses: 128          # real-valued channel symbols (bandwidth ratio = 128/512 = 0.25)
+# JSCC architecture
+jscc_type: "cnn"           # cnn / transformer
+jscc_hidden_dim: 256       # Transformer JSCC hidden dim
+jscc_num_layers: 3         # Transformer JSCC encoder/decoder layers
+jscc_num_heads: 4          # Transformer JSCC attention heads
+
+# Channel settings
+channel:
+  snr_min: -5.0            # dB, training SNR range
+  snr_max: 25.0
+
+# Flow Matching settings (replaces DDPM when enabled)
+flow:
+  enabled: true            # true = Rectified Flow, false = DDPM
+  num_timesteps: 1000
+  t_sampling: "logit_normal"  # logit_normal / uniform
+  ode_method: "heun"          # euler / heun / midpoint / rk4
+  ode_steps: 20               # default ODE steps for sampling
+
+# DDPM settings (only used when flow.enabled = false)
+diffusion:
+  num_timesteps: 1000
+  beta_schedule: "linear"   # or "cosine"
+
+# DiT backbone settings (replaces UNet)
+dit:
+  patch_size: 8
+  depth: 14
+  hidden_size: 256
+  num_heads: 8
+  mlp_ratio: 4.0
+
+# UNet settings (legacy, kept for backward compat)
+unet:
+  model_channels: 64
+  num_res_blocks: 2
+  attention_resolutions: [32, 16, 8]
+  channel_mult: [1, 2, 4, 6]
+  dropout: 0.0
+  use_scale_shift_norm: true
+  num_heads: 1
+  num_head_channels: 64
+  resblock_updown: true
+  use_checkpoint: true
+  snr_cond: true
+
+# Adaptive bandwidth (optional)
+adaptive_bandwidth:
+  enabled: false
+  min_symbols: 64
+  mid_symbols: 96
+  max_symbols: 128
+  mode: "piecewise"          # piecewise / continuous
+
+# Feedback settings
+
+# Training settings
+training:
+  total_steps: 100000
+  batch_size: 8
+  lr: 1.0e-4
+  weight_decay: 0.0
+  ema_rate: 0.9999
+  feedback_loss_weight: 0.1
+  log_interval: 100
+  save_interval: 2000
+  sample_interval: 2000
+
+# Paths
+checkpoint_dir: "checkpoints"

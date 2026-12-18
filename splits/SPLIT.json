@@ -1,0 +1,20 @@
+{
+  "datasets": {
+    "celeba_hq_256": {
+      "train": 27000,
+      "test": 3000,
+      "test_rule": "lexicographic first 3000 of the content-hash de-duplicated pool",
+      "note": "the legacy 504-image CelebA-HQ test set is a subset of the first 3000"
+    },
+    "afhq_256": {
+      "train": 14630,
+      "test": 1500
+    }
+  },
+  "files": {
+    "celeba_hq_256_train": "celeba_hq_256_train.txt",
+    "celeba_hq_256_test": "celeba_hq_256_test.txt",
+    "afhq_256_train": "afhq_256_train.txt",
+    "afhq_256_test": "afhq_256_test.txt"
+  }
+}

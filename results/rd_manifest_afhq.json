@@ -1,0 +1,14 @@
+{
+  "ours_k128": "checkpoints_afhq_anchor/model_vae_050000.pt",
+  "deepjscc_k128": "baselines/DiffJSCC-main/logs/afhq256_bw05/version_1/checkpoints/step=30000.ckpt",
+  "swin_k128": "baselines/SwinJSCC-main/history/2026-12-03_21-43-02/models/2026-12-03_21-43-02_EP80.model",
+  "ours_k256": "checkpoints_afhq_k256/model_vae_050000.pt",
+  "deepjscc_k256": "baselines/DiffJSCC-main/logs/afhq256_k256/version_0/checkpoints/step=30000.ckpt",
+  "swin_k256": "baselines/SwinJSCC-main/history/2026-12-08_23-31-23/models/2026-12-08_23-31-23_EP80.model",
+  "ours_k512": "checkpoints_afhq_k512/model_vae_050000.pt",
+  "deepjscc_k512": "baselines/DiffJSCC-main/logs/afhq256_k512/version_0/checkpoints/step=30000.ckpt",
+  "swin_k512": "baselines/SwinJSCC-main/history/2026-12-09_04-25-27/models/2026-12-09_04-25-27_EP80.model",
+  "ours_k1024": "checkpoints_afhq_k1024/model_vae_050000.pt",
+  "deepjscc_k1024": "baselines/DiffJSCC-main/logs/afhq256_k1024/version_0/checkpoints/step=30000.ckpt",
+  "swin_k1024": "baselines/SwinJSCC-main/history/2026-12-09_12-26-34/models/2026-12-09_12-26-34_EP80.model"
+}
