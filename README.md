@@ -33,9 +33,6 @@ reproduce the CelebA-HQ comparison, the AFHQ rate sweep, and every ablation.
 
 ### CelebA-HQ ($\rho = 1/3072$, AWGN)
 
-![CelebA-HQ Metrics vs SNR](figures/celeba/celeba_snr6.png)
-*Per-image metrics versus SNR under AWGN at $\rho = 1/3072$ on 200 held-out CelebA-HQ images.*
-
 ![CelebA-HQ Qualitative Comparison](figures/celeba/qual_paper_cddm.png)
 *Qualitative comparison on CelebA-HQ at SNR = 10 dB under AWGN (annotated with per-image PSNR / LPIPS).*
 
